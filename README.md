@@ -1,8 +1,8 @@
 # Monkey Hub
 
-A small site for sharing [Monkey](https://github.com/xinxiaotech/monkey) website patches. Anyone can browse, install, and publish patches; each patch (description + code + CSS) must fit in **10 KB**.
+The website for [Monkey](https://github.com/xinxiaotech/monkey), live at https://monkey-patches.h0st.cloud: an introduction to the extension, plus a place for sharing [Monkey](https://github.com/xinxiaotech/monkey) website patches. Anyone can browse, install, and publish patches; each patch (description + code + CSS) must fit in **10 KB**.
 
-- `GET /` browse and search · `GET /p/:id` one patch · `GET /publish` paste a patch
+- `GET /` introduction and latest patches · `GET /patches` browse and search · `GET /p/:id` one patch · `GET /publish` paste a patch
 - `GET /api/patches?origin=&q=` list · `GET /api/patches/:id` one patch
 - `POST /api/patches` publish `{origin, kind, description, code?, css?}` → `{id, url, token}`. The token is returned once; it is the only way to update or delete.
 - `PUT|DELETE /api/patches/:id` with `Authorization: Bearer <token>`
@@ -21,3 +21,7 @@ pnpm test
 ```
 
 Hosted on cloudhost at https://monkey-patches.h0st.cloud.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

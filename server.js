@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { openDb } from "./db.js";
 import { validatePatch, normalizeOrigin, MAX_PATCH_BYTES } from "./patch.js";
-import { listPage, detailPage, publishPage, notFoundPage } from "./pages.js";
+import { homePage, listPage, detailPage, publishPage, notFoundPage } from "./pages.js";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const MAX_BODY_BYTES = 16 * 1024; // hard cap before JSON.parse; patches themselves cap at 10 KB
@@ -152,6 +152,13 @@ export function createServer({ dbFile = "data/hub.db", publicUrl = process.env.P
         return send(200, fs.readFileSync(path.join(DIR, "public", f), "utf8"), type, { "Cache-Control": "public, max-age=300" });
       }
       if (req.method === "GET" && p === "/") {
+        if (url.searchParams.has("q")) {
+          res.writeHead(301, { Location: "/patches?q=" + encodeURIComponent(url.searchParams.get("q")) });
+          return res.end();
+        }
+        return html(200, homePage({ recent: search({ limit: 6 }) }));
+      }
+      if (req.method === "GET" && p === "/patches") {
         const text = (url.searchParams.get("q") || "").trim().slice(0, 200);
         return html(200, listPage({ rows: search({ text }), query: text }));
       }

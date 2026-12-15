@@ -46,7 +46,7 @@ if (del) del.addEventListener("submit", async (e) => {
   e.preventDefault();
   try {
     await api("DELETE", "/api/patches/" + del.dataset.id, null, del.token.value.trim());
-    location.href = "/";
+    location.href = "/patches";
   } catch (err) {
     $("delete-note").textContent = err.message;
   }
