@@ -1,0 +1,15 @@
+{
+  "description": "Share and install Monkey website patches: a small hub to browse, publish, and install CSS/script patches.",
+  "build": "pnpm install",
+  "services": [
+    {
+      "name": "web",
+      "start": "node server.js",
+      "port": 8787,
+      "healthcheck": "/health",
+      "restart": "always",
+      "maxRestarts": 5
+    }
+  ],
+  "env_required": []
+}
