@@ -1,0 +1,22 @@
+{
+  "name": "monkey-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Share and install Monkey website patches.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
+}
